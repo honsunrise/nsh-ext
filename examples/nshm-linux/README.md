@@ -24,7 +24,7 @@ Needs Linux, Rust and a C toolchain, GTK 4 / WebKitGTK 6 development packages,
 and GStreamer core/base development packages for NSH's development host. Use a
 display or `xvfb-run -a` in a headless session.
 
-Use the released NSH 0.7.0 CLI. Both local modules are already listed in
+Use the released NSH 0.11.1 CLI. Both local modules are already listed in
 `nsh.json` and `nsh.lock`. To add them to another app, see the
 [installation instructions](../../README.md#install-as-an-nshm).
 
@@ -39,7 +39,7 @@ its page buttons and `http://127.0.0.1:9/` for its failure button.
 
 `acceptance.py` is the runner. It starts the fixture on an ephemeral loopback
 port, reserves a second non-listening port for a genuine connection refusal,
-runs `nsh test . --target linux` with the supplied NSH 0.7.0 CLI, and shuts the
+runs `nsh test . --target linux` with the supplied NSH 0.11.1 CLI, and shuts the
 server down on every path. The tests fail unless the app reports its own
 platform as Linux, so a headless run cannot pass.
 

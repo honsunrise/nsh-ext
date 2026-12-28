@@ -7,7 +7,7 @@ The script owns the fixture and the resources around it:
   serves a fast page and a slowly streamed page;
 * a second ephemeral socket is bound without listening, reserving an address
   that refuses connections instead of returning an HTTP error status;
-* the released NSH 0.7.0 CLI is started in the example directory with
+* the released NSH 0.11.1 CLI is started in the example directory with
   ``nsh test . --target linux``, receiving both addresses through the
   app's granted environment variables;
 * the child runs in its own process group, so a timeout or Ctrl-C takes its
@@ -230,7 +230,7 @@ def main() -> int:
     parser.add_argument(
         "--nsh",
         required=True,
-        help="the NSH 0.7.0 executable (a path, or a name on PATH)",
+        help="the NSH 0.11.1 executable (a path, or a name on PATH)",
     )
     parser.add_argument("--filter", help="run only tests whose name contains this")
     parser.add_argument("--trace", action="store_true", help="pass --trace to nsh test")

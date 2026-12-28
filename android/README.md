@@ -42,11 +42,11 @@ repository root.
 
 ## Requirements
 
-- The **unmodified released Native Shell 0.7.0 `nsh.aar`**. It is not downloaded
+- The **unmodified released Native Shell 0.11.1 `nsh.aar`**. It is not downloaded
   or committed. Take the `nsh-embed-android.zip` asset of the
-  [`v0.7.0` release](https://github.com/longbridge/nsh/releases/download/v0.7.0/nsh-embed-android.zip)
+  [`v0.11.1` release](https://github.com/longbridge/nsh/releases/download/v0.11.1/nsh-embed-android.zip)
   and use `nsh-embed-android/nsh.aar` (its `nsh-dev.aar` is the development
-  build), or `dist/nsh/embed/android/nsh.aar` from a 0.7.0 source distribution.
+  build), or `dist/nsh/embed/android/nsh.aar` from a 0.11.1 source distribution.
   Put it at `android/libs/nsh.aar`, or pass
   `-PnshAar=/absolute/path/to/nsh.aar`. Both `webview/` and `example/` fail
   configuration with that instruction when it is missing. (`nsh-android.tar.gz`
@@ -80,15 +80,15 @@ The released AAR is **not** modified, repackaged or patched:
 
 ### Using the companion archive
 
-The 0.7.0 companion archive is named `nsh-ext-android-0.7.0.zip` and targets NSH
-0.7.0. Keep the runtime, app and companion on the same version. Copy
-`nsh-ext-android-0.7.0.aar` and the unmodified NSH SDK `nsh.aar` into the host
+The 0.11.1 companion archive is named `nsh-ext-android-0.11.1.zip` and targets NSH
+0.11.1. Keep the runtime, app and companion on the same version. Copy
+`nsh-ext-android-0.11.1.aar` and the unmodified NSH SDK `nsh.aar` into the host
 application's `libs/` directory, then add both files:
 
 ```kotlin
 dependencies {
     implementation(files("libs/nsh.aar"))
-    implementation(files("libs/nsh-ext-android-0.7.0.aar"))
+    implementation(files("libs/nsh-ext-android-0.11.1.aar"))
 }
 ```
 
@@ -241,7 +241,7 @@ The tradeoffs and irreducible limits, stated rather than papered over:
 
 ```sh
 # From the repository root. Gradle 8.9+, JDK 17, ANDROID_HOME set, and the
-# unmodified 0.7.0 nsh.aar either at android/libs/nsh.aar or passed with -PnshAar.
+# unmodified 0.11.1 nsh.aar either at android/libs/nsh.aar or passed with -PnshAar.
 export ANDROID_HOME=/path/to/android-sdk
 NSH_AAR=/absolute/path/to/nsh.aar
 

@@ -17,8 +17,8 @@ member of the root crate's workspace. It is built only for Apple targets:
 
 The NSH platform dependencies use `default-features = false`: this is a
 Rust-only adapter, so NSH's default JS/editor/shader feature sets are not
-pulled in. They are pinned to the released NSH **0.7.0** (`nsh-platform-ios`
-/ `nsh-platform-macos` `=0.7.0`): keep the application, its host and this
+pulled in. They are pinned to the released NSH **0.11.1** (`nsh-platform-ios`
+/ `nsh-platform-macos` `=0.11.1`): keep the application, its host and this
 adapter on the same NSH version.
 
 ## Register it

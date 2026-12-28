@@ -13,7 +13,7 @@ decides which sources it passes.
 
 - Windows 10/11 with the WebView2 Evergreen Runtime installed.
 - Rust 1.97 or later, edition 2024.
-- NSH `nsh-platform-windows` `=0.7.0` (a published release, not a fork);
+- NSH `nsh-platform-windows` `=0.11.1` (a published release, not a fork);
   the application, its host and this adapter share that NSH version.
 - `webview2-com-sys` links `WebView2LoaderStatic` on MSVC; GNU targets
   need `WebView2Loader.dll` beside the executable.
@@ -218,7 +218,7 @@ assertion failure.
 
 The WebView2 environment/controller setup was adapted from
 `nsh-platform-windows` 0.5.1 (Apache-2.0, Longbridge), the release it was
-written against; the adapter targets the published 0.7.0 API, whose public
+written against; the adapter targets the published 0.11.1 API, whose public
 `NativeComponent` contract is used here. The extension-owned host,
 navigation correlation and progress mapping are its own.
 

@@ -1,6 +1,6 @@
 [package]
 name = "nsh-ext-linux"
-version = "0.7.0"
+version = "0.11.1"
 edition = "2024"
 rust-version = "1.97"
 license = "Apache-2.0"
@@ -17,11 +17,11 @@ include = ["src/**", "examples/**", "README.md", "LICENSE-APACHE", "Cargo.toml"]
 [workspace]
 
 [dependencies]
-nsh-core = { version = "=0.7.0", default-features = false }
+nsh-core = { version = "=0.11.1", default-features = false }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-nsh-ext = { version = "=0.7.0", path = "../.." }
-nsh-platform-linux = { version = "=0.7.0", default-features = false }
+nsh-ext = { version = "=0.11.1", path = "../.." }
+nsh-platform-linux = { version = "=0.11.1", default-features = false }
 webkit6 = "0.6"
 
 [lints.rust]

@@ -30,7 +30,7 @@
 //! divided by the window's scale at any DPI (2x included).
 //!
 //! Portions of the WebView2 setup come from `nsh-platform-windows` 0.5.1
-//! (Apache-2.0, Longbridge); the adapter targets the 0.7.0 contract.
+//! (Apache-2.0, Longbridge); the adapter targets the 0.11.1 contract.
 
 use std::{
     cell::{Cell, RefCell},

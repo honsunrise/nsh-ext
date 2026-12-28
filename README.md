@@ -6,12 +6,12 @@ Opt-in native WebView extensions for [Native Shell](https://nsh.dev), maintained
 
 `nsh-ext` contains the common Rust element and loading-event contract. Host adapters live in separate packages so applications choose their native dependencies. In particular, native Linux uses GTK 4 / WebKitGTK 6, while GPUI on Linux uses GTK 3 / WebKitGTK 4.1; these are separate dependency graphs, not an enable-everything feature.
 
-The extension and its adapters target Native Shell **0.7.0**. Keep the app,
+The extension and its adapters target Native Shell **0.11.1**. Keep the app,
 host, and matching extension adapter on the same NSH version.
 
 | Extension version | Native Shell | GPUI Fast baseline |
 | --- | --- | --- |
-| 0.7.0 | 0.7.0 | 0.1.19 |
+| 0.11.1 | 0.11.1 | 0.1.23 |
 
 The extension version follows the Native Shell version it targets. The shared
 Rust event, element and registration types belong to that NSH dependency graph.
@@ -92,7 +92,7 @@ Native components are **trusted host code**. NSH's built-in WebView URL grants a
 
 ### Install as an nshm
 
-Use the released NSH 0.7.0 CLI. In the app directory, add the shared module and
+Use the released NSH 0.11.1 CLI. In the app directory, add the shared module and
 its platform adapter. For Linux, using a local checkout:
 
 ```sh

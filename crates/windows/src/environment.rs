@@ -6,7 +6,7 @@
 //! NSH's built-in web view state.
 //!
 //! Portions of the setup come from `nsh-platform-windows` 0.5.1
-//! (Apache-2.0, Longbridge); the adapter targets the 0.7.0 contract.
+//! (Apache-2.0, Longbridge); the adapter targets the 0.11.1 contract.
 
 use std::{
     cell::RefCell,

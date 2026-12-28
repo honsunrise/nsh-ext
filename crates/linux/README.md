@@ -7,7 +7,7 @@ The component registers as `nsh-ext.webview` and creates its own
 `WebKitWebView`. It never replaces NSH's built-in WebView, its network session
 or its signal handlers, and it needs no NSH source changes; it is built only on
 `nsh-platform-linux`'s public native-component API (`NativeComponent`,
-`Components`, `ComponentContext`) from NSH 0.7.0. It links WebKitGTK itself,
+`Components`, `ComponentContext`) from NSH 0.11.1. It links WebKitGTK itself,
 so NSH does not need its `webview` feature, and its built-in WebView can
 coexist with this one.
 
@@ -17,7 +17,7 @@ coexist with this one.
 - GTK 4 and WebKitGTK 6.0 at build and run time: for example
   `libwebkitgtk-6.0-dev` (Debian/Ubuntu), `webkitgtk6.0-devel` (Fedora), or
   `webkitgtk-6.0` (Arch). The adapter needs the GTK main thread and a display.
-- An NSH app on Linux, with `nsh-platform-linux` 0.7.0.
+- An NSH app on Linux, with `nsh-platform-linux` 0.11.1.
 - Hosts enabling `nsh-platform-linux/sound` also need GStreamer core/base
   development packages (`libgstreamer1.0-dev` and
   `libgstreamer-plugins-base1.0-dev` on Debian/Ubuntu).

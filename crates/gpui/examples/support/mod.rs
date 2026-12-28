@@ -22,22 +22,23 @@ pub(crate) fn run(root: Root, title: &'static str, size: Size<Pixels>, scripted:
             inactive_frame_interval: None,
             ..Default::default()
         };
-        let handle: AnyWindowHandle = cx
-            .open_window(options, move |window, cx| {
-                cx.new(|cx| {
-                    let options = nsh_ext_gpui::install(AppOptions::default());
-                    let view = AppView::new(options, window, cx);
-                    view.load(App::Rust(root));
-                    view
-                })
+        let opening = cx.open_window(options, move |window, cx| {
+            cx.new(|cx| {
+                let options = nsh_ext_gpui::install(AppOptions::default());
+                let view = AppView::new(options, window, cx);
+                view.load(App::Rust(root));
+                view
             })
-            .expect("the GPUI example window opens")
-            .into();
-        if scripted && cfg!(any(target_os = "macos", windows)) {
-            // Desktop runners may not have a display link for this window.
-            // Exercise GPUI's real prepaint, draw and native placement without
-            // depending on screen presentation or changing the adapter.
-            cx.spawn(async move |cx| {
+        });
+        cx.spawn(async move |cx| {
+            let handle: AnyWindowHandle = opening
+                .await
+                .expect("the GPUI example window opens")
+                .into();
+            if scripted && cfg!(any(target_os = "macos", windows)) {
+                // Desktop runners may not have a display link for this window.
+                // Exercise GPUI's real prepaint, draw and native placement without
+                // depending on screen presentation or changing the adapter.
                 loop {
                     cx.background_executor()
                         .timer(Duration::from_millis(50))
@@ -49,9 +50,9 @@ pub(crate) fn run(root: Root, title: &'static str, size: Size<Pixels>, scripted:
                         break;
                     }
                 }
-            })
-            .detach();
-        }
+            }
+        })
+        .detach();
         cx.on_window_closed(|cx, _| cx.quit()).detach();
         cx.activate(true);
     });
